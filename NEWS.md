@@ -4,7 +4,35 @@ Mostly a historical list of [issues](https://github.com/teamsbc/distribution/iss
 
 ## 2026
 
+### December
+
+- **Move Makalu downloads and updates to branch-based URLs.**
+  Image, update, and extension URLs now use `<branch>/<arch>/<image-id>/`.
+  A transition update at the old URLs switches existing installations to the
+  new update and extension feeds. The handbook and website use the new
+  download paths. [#91](https://github.com/teamsbc/distribution/issues/91)
+
+- **Reserve a unique image version for each build attempt.**
+  Artifact CI targets one Fedora major version per branch and reserves a Git
+  tag in the form `<branch>-<major>.<YYYYMMDD>.<serial>` before building. The
+  serial allows multiple builds on the same UTC date without reusing a version.
+
+- **Fix Makalu image builds after a Fedora systemd packaging change.**
+  The x86_64 and aarch64 image definitions now request their architecture's
+  unsigned systemd-boot package directly.
+
+- **Add upstream support for matching extensions to a specific image.**
+  systemd 263 can check `IMAGE_ID` and `IMAGE_VERSION` in extension metadata
+  against the running system. Image-builder merged support for writing those
+  optional fields. [#43](https://github.com/teamsbc/distribution/issues/43),
+  [systemd #43339](https://github.com/systemd/systemd/pull/43339),
+  [image-builder #2874](https://github.com/osbuild/image-builder/pull/2874)
+
 ### November
+
+- **Add optional Makalu utility extensions.**
+  Added `tar`, `rsync`, `zip`, `unzip`, `file`, `mtr`, `tree`, and `pv` as
+  system extensions with disabled-by-default sysupdate features.
 
 - **Prepare a Cockpit system extension.**
   Added a Cockpit extension build and a disabled-by-default sysupdate feature.
