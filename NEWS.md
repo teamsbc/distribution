@@ -6,6 +6,26 @@ Mostly a historical list of [issues](https://github.com/teamsbc/distribution/iss
 
 ### December
 
+- **Include systemd-bless-boot in Makalu images.**
+  Makalu now requests the separate `systemd-bless-boot` package so the
+  system can mark a boot as successful.
+  [#98](https://github.com/teamsbc/distribution/issues/98)
+
+- **Match Makalu system extensions to the image they were built for.**
+  Extension builds now record `IMAGE_ID` and `IMAGE_VERSION` so systemd
+  can reject extensions built for a different image or version.
+  [#43](https://github.com/teamsbc/distribution/issues/43)
+
+- **Update U-Boot to 2027.01 RC4.**
+  Dropped local Raspberry Pi 5 patches for NVMe and boot partition handling
+  now covered upstream. The build also supports OpenSSL configurations
+  without engines.
+
+- **Fix SELinux labeling for systemd-networkd.**
+  In systemd 263, `systemd-networkd` is a symlink to `networkctl`. TeamSBC
+  now labels the shared binary so the service starts in its expected SELinux
+  domain.
+
 - **Move Makalu downloads and updates to branch-based URLs.**
   Image, update, and extension URLs now use `<branch>/<arch>/<image-id>/`.
   A transition update at the old URLs switches existing installations to the
@@ -18,8 +38,9 @@ Mostly a historical list of [issues](https://github.com/teamsbc/distribution/iss
   serial allows multiple builds on the same UTC date without reusing a version.
 
 - **Fix Makalu image builds after a Fedora systemd packaging change.**
-  The x86_64 and aarch64 image definitions now request their architecture's
-  unsigned systemd-boot package directly.
+  On x86_64 and aarch64, the unsigned systemd-boot package now supplies
+  the EFI stub for `ukify` in the image and the bootloader for `bootctl`
+  in the build root.
 
 - **Add upstream support for matching extensions to a specific image.**
   systemd 263 can check `IMAGE_ID` and `IMAGE_VERSION` in extension metadata
