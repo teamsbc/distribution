@@ -6,6 +6,31 @@ Mostly a historical list of [issues](https://github.com/teamsbc/distribution/iss
 
 ### December
 
+- **Simplify package repository URLs.**
+  Package CI now publishes RPMs directly under
+  `<branch>/<arch>/<repository>/`. Each branch tracks one Fedora major.
+  We dropped dated snapshots, the `latest/` prefix, and per-build
+  directories. The handbook explains how to coordinate package and image
+  builds when a channel changes Fedora releases.
+
+- **Rebuild Fedora packages with TeamSBC changes.**
+  The new `rebuild` repository starts with `selinux-policy`. CI verifies
+  pinned Fedora source RPMs, applies any local spec and source patches,
+  and adds a `.teamsbc.N` release suffix. The first SELinux rebuild keeps
+  Fedora's policy unchanged.
+
+- **Allow systemd-networkd to use persistent storage under SELinux.**
+  The TeamSBC policy now allows `networkctl` to connect to
+  `systemd-networkd` and traverse `/var/lib/systemd` so it can pass the
+  network storage directory to the service.
+  [Fedora bug #2602601](https://bugzilla.redhat.com/show_bug.cgi?id=2602601)
+
+- **Build Makalu unified kernel images in a separate pipeline.**
+  Running `kernel-install` separately keeps UKI build tools such as
+  `systemd-ukify` out of the shipped `/usr` partition. Makalu explicitly
+  includes `systemd-udev` and `kmod` for device discovery and driver loading
+  after leaving the initrd.
+
 - **Include systemd-bless-boot in Makalu images.**
   Makalu now requests the separate `systemd-bless-boot` package so the
   system can mark a boot as successful.
