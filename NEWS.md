@@ -6,6 +6,12 @@ Mostly a historical list of [issues](https://github.com/teamsbc/distribution/iss
 
 ### December
 
+- **Automate Fedora rebuild updates.**
+  Package CI checks daily for newer Fedora source RPMs and opens or
+  refreshes one pull request per changed package. Pull request checks
+  test the rebuilds on x86_64 and aarch64 without signing or publishing
+  the resulting RPMs.
+
 - **Simplify package repository URLs.**
   Package CI now publishes RPMs directly under
   `<branch>/<arch>/<repository>/`. Each branch tracks one Fedora major.
